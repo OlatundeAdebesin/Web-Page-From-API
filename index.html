@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="userProfile.css">
+</head>
+<body>
+    <h1>User Profiles</h1>
+    <div id="userProfile"></div>
+    <script>
+    const userProfile = document.querySelector("#userProfile");
+
+const fetchUser = () => {
+    fetch("https://dummyjson.com/users")
+    .then((res) => res.json())
+    .then((data) =>{
+       users = data.users;
+
+      users.forEach((u) => {
+         const userEl = document.createElement("div");
+         userEl.classList.add("user")
+         userEl.innerHTML = ` <img src=${ u.image}>
+         <h3>${u.firstName} ${u.lastName}</h3>
+         <p>${u.gender}</p>
+         <p>${u.university}</p>
+         <p>${u.email}</p>
+         <span>${u.age} years old</span>
+         <div class="location">${u.address.city}, ${u.address.country}</div>
+`
+
+         userProfile.appendChild(userEl);
+      });
+    })
+    .catch((err) => console.error(err));
+ };
+ fetchUser();
+    </script>
+</body>
+</html>
